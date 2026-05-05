@@ -4,145 +4,203 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Escala do Louvor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Segoe UI', sans-serif;
-      background: #0f172a;
-      color: #e2e8f0;
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+      background: #f5f5f0;
+      color: #1a1a2e;
       min-height: 100vh;
     }
 
+    /* ── Header ── */
     header {
-      background: linear-gradient(135deg, #1e3a5f 0%, #1e293b 100%);
-      padding: 24px 20px;
+      background: #ffffff;
+      border-bottom: 1px solid #e8e8e0;
+      padding: 28px 20px 24px;
       text-align: center;
-      border-bottom: 2px solid #334155;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+
+    .header-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px; height: 48px;
+      background: #1a1a2e;
+      border-radius: 14px;
+      font-size: 1.4rem;
+      margin-bottom: 12px;
     }
 
     header h1 {
-      font-size: 1.8rem;
+      font-size: 1.6rem;
       font-weight: 700;
-      color: #f8fafc;
-      letter-spacing: 0.5px;
+      color: #1a1a2e;
+      letter-spacing: -0.3px;
     }
 
     header p {
-      color: #94a3b8;
-      font-size: 0.9rem;
+      color: #888880;
+      font-size: 0.875rem;
       margin-top: 4px;
+      font-weight: 400;
     }
 
-    .controls {
-      max-width: 900px;
-      margin: 24px auto 0;
-      padding: 0 16px;
+    /* ── Toolbar ── */
+    .toolbar {
+      max-width: 860px;
+      margin: 28px auto 0;
+      padding: 0 20px;
       display: flex;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
       align-items: center;
     }
 
-    .controls input, .controls select {
-      background: #1e293b;
-      border: 1px solid #334155;
-      color: #e2e8f0;
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 0.9rem;
+    .search-wrap {
+      flex: 1;
+      min-width: 200px;
+      position: relative;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 12px; top: 50%;
+      transform: translateY(-50%);
+      color: #aaa;
+      pointer-events: none;
+    }
+
+    .toolbar input {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #e2e2d8;
+      color: #1a1a2e;
+      padding: 10px 14px 10px 38px;
+      border-radius: 10px;
+      font-size: 0.875rem;
+      font-family: inherit;
       outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .toolbar input:focus {
+      border-color: #1a1a2e;
+      box-shadow: 0 0 0 3px rgba(26,26,46,0.08);
+    }
+
+    .toolbar select {
+      background: #ffffff;
+      border: 1px solid #e2e2d8;
+      color: #1a1a2e;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.875rem;
+      font-family: inherit;
+      outline: none;
+      cursor: pointer;
       transition: border-color 0.2s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
     }
 
-    .controls input:focus, .controls select:focus {
-      border-color: #3b82f6;
-    }
-
-    .controls input { flex: 1; min-width: 180px; }
+    .toolbar select:focus { border-color: #1a1a2e; }
 
     .btn-reload {
-      background: #3b82f6;
+      background: #1a1a2e;
       color: #fff;
       border: none;
       padding: 10px 18px;
-      border-radius: 8px;
+      border-radius: 10px;
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.875rem;
       font-weight: 600;
-      transition: background 0.2s;
+      font-family: inherit;
+      transition: background 0.2s, transform 0.1s;
       white-space: nowrap;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .btn-reload:hover { background: #2563eb; }
+    .btn-reload:hover { background: #2d2d4a; }
+    .btn-reload:active { transform: scale(0.97); }
 
+    /* ── Tabs ── */
     .tabs {
-      max-width: 900px;
+      max-width: 860px;
       margin: 20px auto 0;
-      padding: 0 16px;
+      padding: 0 20px;
       display: flex;
-      gap: 8px;
+      gap: 6px;
     }
 
     .tab {
-      padding: 8px 20px;
-      border-radius: 20px;
-      font-size: 0.85rem;
+      padding: 7px 18px;
+      border-radius: 8px;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
-      border: 2px solid transparent;
-      transition: all 0.2s;
+      border: 1.5px solid transparent;
+      transition: all 0.18s;
       user-select: none;
+      font-family: inherit;
+      letter-spacing: 0.2px;
     }
 
-    .tab.all     { border-color: #475569; color: #94a3b8; }
-    .tab.pending { border-color: #f59e0b; color: #f59e0b; }
-    .tab.done    { border-color: #22c55e; color: #22c55e; }
+    .tab.all     { border-color: #d0d0c8; color: #777770; }
+    .tab.pending { border-color: #e8b84b; color: #b38a1a; }
+    .tab.done    { border-color: #6abf8a; color: #2d7a4f; }
 
-    .tab.active.all     { background: #475569; color: #fff; }
-    .tab.active.pending { background: #f59e0b; color: #1c1917; }
-    .tab.active.done    { background: #22c55e; color: #14532d; }
+    .tab.active.all     { background: #1a1a2e; border-color: #1a1a2e; color: #fff; }
+    .tab.active.pending { background: #f5c842; border-color: #f5c842; color: #5a3e00; }
+    .tab.active.done    { background: #4caf78; border-color: #4caf78; color: #fff; }
 
+    /* ── Main ── */
     .main {
-      max-width: 900px;
-      margin: 20px auto 40px;
-      padding: 0 16px;
+      max-width: 860px;
+      margin: 20px auto 48px;
+      padding: 0 20px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     .loading, .empty {
       text-align: center;
-      padding: 60px 20px;
-      color: #64748b;
-      font-size: 1rem;
-      line-height: 1.8;
+      padding: 64px 20px;
+      color: #aaa;
+      font-size: 0.9rem;
+      line-height: 1.9;
     }
 
     .loading .spinner {
-      width: 36px; height: 36px;
-      border: 3px solid #334155;
-      border-top-color: #3b82f6;
+      width: 32px; height: 32px;
+      border: 2.5px solid #e0e0d8;
+      border-top-color: #1a1a2e;
       border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-      margin: 0 auto 16px;
+      animation: spin 0.75s linear infinite;
+      margin: 0 auto 14px;
     }
 
     @keyframes spin { to { transform: rotate(360deg); } }
 
+    /* ── Card ── */
     .card {
-      background: #1e293b;
-      border-radius: 12px;
-      border: 1px solid #334155;
+      background: #ffffff;
+      border-radius: 14px;
+      border: 1px solid #e8e8e0;
       overflow: hidden;
       transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
     }
 
     .card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.09);
     }
 
     .card-header {
@@ -150,8 +208,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 14px 18px;
-      background: #0f172a;
-      border-bottom: 1px solid #334155;
+      border-bottom: 1px solid #f0f0e8;
       flex-wrap: wrap;
       gap: 8px;
     }
@@ -163,57 +220,60 @@
       flex-wrap: wrap;
     }
 
-    .card-title .date {
-      background: #3b82f6;
+    .date-pill {
+      background: #1a1a2e;
       color: #fff;
-      font-size: 0.75rem;
+      font-size: 0.7rem;
       font-weight: 700;
       padding: 4px 10px;
-      border-radius: 20px;
+      border-radius: 6px;
       white-space: nowrap;
+      letter-spacing: 0.3px;
     }
 
-    .card-title .culto-name {
+    .culto-name {
       font-weight: 600;
-      font-size: 1rem;
-      color: #f1f5f9;
+      font-size: 0.95rem;
+      color: #1a1a2e;
     }
 
     .badge-status {
-      font-size: 0.75rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 20px;
+      padding: 4px 11px;
+      border-radius: 6px;
       white-space: nowrap;
+      letter-spacing: 0.3px;
     }
 
     .badge-status.pendente {
-      background: rgba(245,158,11,0.15);
-      color: #f59e0b;
-      border: 1px solid rgba(245,158,11,0.4);
+      background: #fef9ec;
+      color: #92660a;
+      border: 1px solid #f5dc8a;
     }
 
     .badge-status.concluido {
-      background: rgba(34,197,94,0.15);
-      color: #22c55e;
-      border: 1px solid rgba(34,197,94,0.4);
+      background: #edfaf3;
+      color: #1e7a46;
+      border: 1px solid #9adcb8;
     }
 
+    /* ── Instruments grid ── */
     .card-body {
       padding: 16px 18px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
       gap: 14px;
     }
 
-    .instrument-block { display: flex; flex-direction: column; gap: 6px; }
+    .instrument-block { display: flex; flex-direction: column; gap: 7px; }
 
     .instrument-label {
-      font-size: 0.7rem;
+      font-size: 0.65rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: #64748b;
+      letter-spacing: 0.9px;
+      color: #b0b0a8;
       display: flex;
       align-items: center;
       gap: 5px;
@@ -226,53 +286,83 @@
     }
 
     .musician-chip {
-      background: #0f172a;
-      border: 1px solid #334155;
-      color: #cbd5e1;
-      font-size: 0.82rem;
+      background: #f5f5f0;
+      border: 1px solid #e8e8e0;
+      color: #3a3a4a;
+      font-size: 0.8rem;
       padding: 4px 10px;
-      border-radius: 20px;
+      border-radius: 6px;
       font-weight: 500;
+      transition: background 0.15s;
     }
 
     .musician-chip.highlight {
-      border-color: #3b82f6;
-      color: #93c5fd;
-      background: rgba(59,130,246,0.15);
+      background: #fffbe6;
+      border-color: #f5c842;
+      color: #5a3e00;
       font-weight: 700;
     }
 
     .musician-chip.empty {
-      color: #334155;
-      border-color: #1e293b;
+      color: #d0d0c8;
+      border-color: #f0f0e8;
       font-style: italic;
       font-size: 0.75rem;
     }
 
+    /* ── Divider label ── */
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #aaa;
+      padding: 4px 0 2px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #e8e8e0;
+    }
 
     @media (max-width: 600px) {
-      header h1 { font-size: 1.4rem; }
+      header h1 { font-size: 1.35rem; }
       .card-body { grid-template-columns: 1fr 1fr; }
-      .controls { flex-direction: column; }
-      .controls input, .controls select, .btn-reload { width: 100%; }
+      .toolbar { flex-direction: column; }
+      .toolbar input, .toolbar select, .btn-reload { width: 100%; }
     }
   </style>
 </head>
 <body>
 
 <header>
-  <h1>🎵 Escala do Louvor</h1>
+  <div class="header-icon">🎵</div>
+  <h1>Escala do Louvor</h1>
   <p>Acompanhe as escalas dos cultos da nossa igreja</p>
 </header>
 
-
-<div class="controls">
-  <input type="text" id="filterInput" placeholder="🔍 Buscar músico ou culto..." oninput="renderCards()" />
+<div class="toolbar">
+  <div class="search-wrap">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+    <input type="text" id="filterInput" placeholder="Buscar músico ou culto..." oninput="renderCards()" />
+  </div>
   <select id="sortSelect" onchange="renderCards()">
-    <option value="asc">Data: mais próximo primeiro</option>
-    <option value="desc">Data: mais recente primeiro</option>
+    <option value="asc">Mais próximo primeiro</option>
+    <option value="desc">Mais recente primeiro</option>
   </select>
-  <button class="btn-reload" onclick="loadSheet()">↺ Atualizar</button>
+  <button class="btn-reload" onclick="loadSheet()">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+    </svg>
+    Atualizar
+  </button>
 </div>
 
 <div class="tabs">
@@ -286,11 +376,7 @@
 </div>
 
 <script>
-  // ─────────────────────────────────────────────────────
-  //  CONFIGURAÇÃO  ──  URL CSV da planilha publicada
-  // ─────────────────────────────────────────────────────
   const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSIaPFyOKpSI1Up3VoInNjoTdrWyUZAbvRliV23mXOIZsfyLie3gPZs0FLl6OFlaYDUN0gHgRh0OXF4/pub?gid=0&single=true&output=csv';
-  // ─────────────────────────────────────────────────────
 
   const INSTRUMENTS = [
     { key: 'VOCAL',    label: 'Vocal',    icon: '🎤' },
@@ -304,11 +390,9 @@
   let allData = [];
   let currentTab = 'all';
 
-  // ── Carrega a planilha ──────────────────────────────
   async function loadSheet() {
     const el = document.getElementById('mainContent');
     el.innerHTML = '<div class="loading"><div class="spinner"></div>Carregando escala...</div>';
-
     try {
       const res = await fetch(CSV_URL);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -317,14 +401,13 @@
       renderCards();
     } catch (e) {
       el.innerHTML = `<div class="empty">
-        ❌ Não foi possível carregar a planilha.<br>
-        <small>${e.message}</small><br><br>
-        Verifique sua conexão ou tente novamente em instantes.
+        Não foi possível carregar a planilha.<br>
+        <small style="color:#ccc">${e.message}</small><br><br>
+        Verifique sua conexão ou tente novamente.
       </div>`;
     }
   }
 
-  // ── Parser CSV simples (suporta aspas) ─────────────
   function parseCSV(text) {
     const lines = text.trim().split('\n');
     if (lines.length < 2) return [];
@@ -346,7 +429,6 @@
     return result;
   }
 
-  // ── Datas ───────────────────────────────────────────
   function parseDate(str) {
     if (!str) return null;
     const p = str.split('/');
@@ -357,10 +439,9 @@
   function formatDate(str) {
     const d = parseDate(str);
     if (!d || isNaN(d)) return str;
-    return d.toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
+    return d.toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
   }
 
-  // ── Tabs ────────────────────────────────────────────
   function setTab(tab) {
     currentTab = tab;
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
@@ -368,7 +449,11 @@
     renderCards();
   }
 
-  // ── Renderização ────────────────────────────────────
+  function isDone(row) {
+    const s = (row['STATUS'] || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    return s === 'concluido' || s === 'realizado' || s === 'feito';
+  }
+
   function renderCards() {
     const filter = document.getElementById('filterInput').value.toLowerCase().trim();
     const sort   = document.getElementById('sortSelect').value;
@@ -378,14 +463,9 @@
 
     let data = [...allData];
 
-    // Filtro por status (tab)
-    if (currentTab === 'pending') {
-      data = data.filter(r => !isDone(r));
-    } else if (currentTab === 'done') {
-      data = data.filter(r => isDone(r));
-    }
+    if (currentTab === 'pending') data = data.filter(r => !isDone(r));
+    else if (currentTab === 'done') data = data.filter(r => isDone(r));
 
-    // Filtro por texto
     if (filter) {
       data = data.filter(row =>
         INSTRUMENTS.some(inst => (row[inst.key] || '').toLowerCase().includes(filter)) ||
@@ -394,7 +474,6 @@
       );
     }
 
-    // Ordenação
     data.sort((a, b) => {
       const da = parseDate(a['DATA']), db = parseDate(b['DATA']);
       if (!da || !db) return 0;
@@ -406,18 +485,29 @@
       return;
     }
 
-    el.innerHTML = data.map(row => buildCard(row, filter)).join('');
-  }
-
-  function isDone(row) {
-    const s = (row['STATUS'] || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-    return s === 'concluido' || s === 'realizado' || s === 'feito';
+    // Agrupa por status para mostrar seções quando tab = "all"
+    if (currentTab === 'all') {
+      const pending = data.filter(r => !isDone(r));
+      const done    = data.filter(r => isDone(r));
+      let html = '';
+      if (pending.length) {
+        html += `<div class="section-label">Pendentes</div>`;
+        html += pending.map(row => buildCard(row, filter)).join('');
+      }
+      if (done.length) {
+        html += `<div class="section-label">Concluídos</div>`;
+        html += done.map(row => buildCard(row, filter)).join('');
+      }
+      el.innerHTML = html;
+    } else {
+      el.innerHTML = data.map(row => buildCard(row, filter)).join('');
+    }
   }
 
   function buildCard(row, filter) {
     const done = isDone(row);
     const statusClass = done ? 'concluido' : 'pendente';
-    const statusLabel = done ? '✓ Concluído' : '⏳ Pendente';
+    const statusLabel = done ? '✓ Concluído' : '· Pendente';
 
     const instrumentsHTML = INSTRUMENTS.map(inst => {
       const names = (row[inst.key] || '').split(',').map(n => n.trim()).filter(Boolean);
@@ -439,7 +529,7 @@
       <div class="card">
         <div class="card-header">
           <div class="card-title">
-            <span class="date">${formatDate(row['DATA'])}</span>
+            <span class="date-pill">${formatDate(row['DATA'])}</span>
             <span class="culto-name">${row['CULTO'] || '—'}</span>
           </div>
           <span class="badge-status ${statusClass}">${statusLabel}</span>
